@@ -7,9 +7,10 @@ const title = "Radha Gupta | Full-Stack and AI Engineer";
 const description = "Radha Gupta builds AI agents, LLM workflows and automation with Next.js, Claude and AWS. PMP certified, based in Toronto.";
 
 export const metadata = {
-  metadataBase: new URL("https://portfolio-phi-green-32.vercel.app"),
+  metadataBase: new URL("https://radhagupta.vercel.app"),
   title,
   description,
+  alternates: { canonical: "/" },
   openGraph: { title, description, url: "/", type: "website" },
 };
 
