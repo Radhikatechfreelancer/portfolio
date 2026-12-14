@@ -1,6 +1,8 @@
 export const EMAIL = "radha94646@gmail.com";
 export const LINKEDIN = "https://www.linkedin.com/in/radhaguptatechfreelancer";
 export const RESUME = "/Radha_Gupta_Resume.pdf";
+export const CREDLY = "https://www.credly.com/users/radha-gupta.91088043/badges";
+export const PMP_BADGE = "https://www.credly.com/badges/5bd8c918-9315-41ac-bc26-f68cf4a36167";
 
 export const NAV = [
   ["Work", "#work"],
@@ -14,7 +16,7 @@ export const STATS = [
   ["12 years", "in software engineering"],
   ["20 min to 30 sec", "to repost a listing, after automation"],
   ["40% faster", "page loads at Groupe Voyages Québec"],
-  ["PMP certified", "Above Target in all 3 domains"],
+  ["PMP certified", "Above Target in all 3 domains", PMP_BADGE],
 ];
 
 export const CAPABILITIES = [
@@ -105,6 +107,6 @@ export const SKILLS = [
   ["Delivery", "PMP, Agile and Scrum, requirements to backlog, mentoring"],
 ];
 
-export const CERTS = ["Project Management Professional (PMP), PMI, 2026", "AWS Essential Certification", "Docker for Developers", "Integrating Azure DevOps with GitHub", "React.js Essential Certification", "The Ultimate Redux Certification", "Project Management Foundation", "Building RESTful APIs with Node.js and Express"];
+export const CERTS = [["Project Management Professional (PMP), PMI, 2026", PMP_BADGE], "PMI Foundations: Agentic AI for Project Managers, PMI, 2026", "Practical Application of Gen AI for Project Managers, PMI, 2026", "Talking to AI: Prompt Engineering for Project Managers, PMI, 2026", "Generative AI Overview for Project Managers, PMI, 2026", "AWS Essential Certification", "Docker for Developers", "Integrating Azure DevOps with GitHub", "React.js Essential Certification", "The Ultimate Redux Certification", "Project Management Foundation", "Building RESTful APIs with Node.js and Express"];
 export const EDUCATION = ["Master of Computer Applications, Punjab Agriculture University (Merit Certificate)", "Bachelor of Computer Applications, Punjab Technical University"];
 export const AWARDS = ["Circle of Excellence, Navixel Solutions, 2017–2018", "Award of Excellence, Navixel Solutions, 2016–2017", "Solving Complex Software Problems, Webner Solutions, 2014–2015"];

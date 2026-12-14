@@ -2,7 +2,7 @@ import Image from "next/image";
 import Navbar from "./components/Navbar";
 import Projects from "./components/Projects";
 import ContactForm from "./components/ContactForm";
-import { EMAIL, LINKEDIN, RESUME, STATS, CAPABILITIES, FEATURED, AWS, AWS_ALSO, EXPERIENCE, SKILLS, CERTS, EDUCATION, AWARDS } from "./data";
+import { EMAIL, LINKEDIN, RESUME, CREDLY, STATS, CAPABILITIES, FEATURED, AWS, AWS_ALSO, EXPERIENCE, SKILLS, CERTS, EDUCATION, AWARDS } from "./data";
 
 const FLOW = [
   ["Enquiry arrives", "Website, Meta lead ad or Marketplace"],
@@ -42,8 +42,8 @@ export default function Home() {
 
         <section aria-label="Highlights" className="border-y border-line">
           <dl className="wrap grid grid-cols-2 gap-x-6 gap-y-8 py-10 lg:grid-cols-4">
-            {STATS.map(([n, l]) => (
-              <div key={n} className="flex flex-col-reverse justify-end"><dt className="mt-1 text-sm">{l}</dt><dd className="text-xl font-extrabold text-ink sm:text-2xl">{n}</dd></div>
+            {STATS.map(([n, l, href]) => (
+              <div key={n} className="flex flex-col-reverse justify-end"><dt className="mt-1 text-sm">{l}</dt><dd className="text-xl font-extrabold text-ink sm:text-2xl">{href ? <a href={href} target="_blank" rel="noopener" className="hover:text-accent">{n}<span className="sr-only"> (verify on Credly)</span></a> : n}</dd></div>
             ))}
           </dl>
         </section>
@@ -106,7 +106,12 @@ export default function Home() {
           <h2 className="h2">Skills and credentials</h2>
           <dl className="mt-10 grid gap-x-12 gap-y-6 sm:grid-cols-2">{SKILLS.map(([t, d]) => <div key={t}><dt className="font-bold text-ink">{t}</dt><dd className="mt-1 text-sm leading-relaxed">{d}</dd></div>)}</dl>
           <div className="mt-12 grid gap-8 border-t border-line pt-10 md:grid-cols-3">
-            {[["Certifications", CERTS], ["Education", EDUCATION], ["Awards", AWARDS]].map(([t, xs]) => <div key={t}><h3 className="font-bold text-ink">{t}</h3><ul className="mt-3 space-y-2 text-sm">{xs.map((x) => <li key={x}>{x}</li>)}</ul></div>)}
+            {[["Certifications", CERTS], ["Education", EDUCATION], ["Awards", AWARDS]].map(([t, xs]) => <div key={t}>
+              <h3 className="font-bold text-ink">{t}</h3>
+              {t === "Certifications" && <a href={CREDLY} target="_blank" rel="noopener" className="link mt-1 inline-block text-sm">Verify on Credly ↗</a>}
+              {/* an item is plain text, or [text, link] for one with its own badge page */}
+              <ul className="mt-3 space-y-2 text-sm">{xs.map((x) => typeof x === "string" ? <li key={x}>{x}</li> : <li key={x[0]}><a href={x[1]} target="_blank" rel="noopener" className="link font-medium">{x[0]}</a></li>)}</ul>
+            </div>)}
           </div>
         </section>
 
